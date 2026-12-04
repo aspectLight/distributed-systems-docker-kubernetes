@@ -1,0 +1,2 @@
+.        IN NS root-ns.
+root-ns. IN A  172.30.0.10

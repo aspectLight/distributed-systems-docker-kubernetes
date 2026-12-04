@@ -1,0 +1,21 @@
+# Adding an app here is enough to get a Deployment and a Service for it.
+apps:
+  - name: blue
+    image: nginxdemos/hello:0.4-plain-text
+    replicas: 1
+    port: 80
+    hostname: blue.demo.lab
+  - name: green
+    image: nginxdemos/hello:0.4-plain-text
+    replicas: 1
+    port: 80
+    hostname: green.demo.lab
+  - name: scaled
+    image: nginxdemos/hello:0.4-plain-text
+    replicas: 5
+    port: 80
+
+# Needs a Gateway controller in the cluster, such as cloud-provider-kind.
+gateway:
+  enabled: false
+  className: cloud-provider-kind

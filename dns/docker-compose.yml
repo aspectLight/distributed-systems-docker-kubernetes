@@ -1,0 +1,38 @@
+name: dns-lab
+services:
+  root:
+    build: .
+    image: dns-lab
+    command: named -g -u bind -c /etc/bind/lab/named.conf
+    volumes: ["./root:/etc/bind/lab:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.10 } }
+  tld:
+    build: .
+    image: dns-lab
+    command: named -g -u bind -c /etc/bind/lab/named.conf
+    volumes: ["./tld:/etc/bind/lab:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.11 } }
+  primary:
+    build: .
+    image: dns-lab
+    command: named -g -u bind -c /etc/bind/lab/named.conf
+    volumes: ["./primary:/etc/bind/lab:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.12 } }
+  secondary:
+    build: .
+    image: dns-lab
+    command: named -g -u bind -c /etc/bind/lab/named.conf
+    volumes: ["./secondary:/etc/bind/lab:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.13 } }
+  resolver:
+    build: .
+    image: dns-lab
+    command: named -g -u bind -c /etc/bind/lab/named.conf
+    volumes: ["./resolver:/etc/bind/lab:ro"]
+    networks: { lab: { ipv4_address: 172.30.0.14 } }
+  web:
+    image: nginxdemos/hello:0.4-plain-text
+    networks: { lab: { ipv4_address: 172.30.0.50 } }
+networks:
+  lab:
+    ipam: { config: [{ subnet: 172.30.0.0/24 }] }

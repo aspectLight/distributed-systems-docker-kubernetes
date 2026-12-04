@@ -1,0 +1,15 @@
+name: storage-lab
+services:
+  node1: &node
+    build: .
+    image: storage-lab
+    hostname: node1
+    privileged: true # GlusterFS needs extended attributes and FUSE
+    volumes: [/bricks]
+  node2:
+    <<: *node
+    hostname: node2
+  client:
+    <<: *node
+    hostname: client
+    command: sleep infinity

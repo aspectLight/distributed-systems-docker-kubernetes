@@ -1,0 +1,7 @@
+$TTL 60
+@          IN SOA root-ns. admin.root-ns. (1 3600 600 604800 60)
+@          IN NS  root-ns.
+root-ns.   IN A   172.30.0.10
+; hand "lab." over to the TLD server
+lab.       IN NS  ns.lab.
+ns.lab.    IN A   172.30.0.11

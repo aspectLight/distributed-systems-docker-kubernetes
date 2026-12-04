@@ -1,0 +1,9 @@
+$TTL 60
+@              IN SOA ns.lab. admin.lab. (1 3600 600 604800 60)
+@              IN NS  ns.lab.
+ns             IN A   172.30.0.11
+; hand "demo.lab." over to its two name servers
+demo           IN NS  ns1.demo.lab.
+demo           IN NS  ns2.demo.lab.
+ns1.demo.lab.  IN A   172.30.0.12
+ns2.demo.lab.  IN A   172.30.0.13

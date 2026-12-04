@@ -1,0 +1,5 @@
+apiVersion: v2
+name: web-apps
+description: Web apps with load balancing, health checks and optional hostname routing
+type: application
+version: 0.1.0
